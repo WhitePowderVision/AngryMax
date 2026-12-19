@@ -1,4 +1,4 @@
-<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AngryMax</title>
+<!doctype html><html lang=de><meta charset=utf-8><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AngryMax</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#111633;color:#fff6df;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:700 14px system-ui;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
@@ -67,7 +67,7 @@ const levels=[
 const teams=['KUNDEN','LIEFERANTEN','MITARBEITER','EINKAUF','VERTRIEB'],colors=['#ff87a2','#ffb43f','#60e4ce','#b6ef67','#d9adff']
 const demands=[['UMTAUSCH','RABATT?','CHEF BITTE!','OHNE BON'],['FRACHT','EILT!','ZERBRECHLICH','EXPRESS'],['KAFFEE','IT-SUPPORT','MEETING','ÜBERSTUNDEN','FEIERABEND'],['ZU TEUER!','3 ANGEBOTE','SKONTO?','BUDGET WEG','NOCH 2 %!'],['SCHON VERKAUFT','GEHT BIS MORGEN','TOP-DEAL!','PROVISION?','ZIEL ERREICHT']]
 let cry=null,cried=false
-const calls=['Seuffert','Weick','Hannes'], speech=globalThis.speechSynthesis
+const calls=['Seuffert','Weick','Hannes','Ich bin hier der Chef'], speech=globalThis.speechSynthesis
 let pool=[],voiceLine
 speech?.getVoices()
 function callName(){
@@ -92,13 +92,14 @@ function warn(b,r,g){
 }
 function shout(){
  if(!cry||time>=cry.end||state!='fly')return
- let b=cry.b
+ let b=cry.b,chef=cry.word.length>10
  c.save();c.translate(Math.max(110,Math.min(1165,b.x-72)),Math.max(155,Math.min(527,b.y-radius()-58)))
+ if(chef)c.scale(1.05,1.18)
  c.rotate(-.16+.035*Math.sin(time*90))
  c.beginPath()
  for(let j=0;j<32;j++){let a=j*pi/16,k=j%2?.79:1;c.lineTo(106*k*Math.cos(a),53*k*Math.sin(a))}
  c.closePath();c.fillStyle=white;c.fill();c.strokeStyle=ink;c.lineWidth=4;c.stroke()
- label(cry.word,0,11,cry.word.length>7?29:33,'#c12a40');c.restore()
+ if(chef){label("Ich bin hier",0,-4,21,"#c12a40");label("der Chef!",0,19,23,"#c12a40")}else label(cry.word,0,11,cry.word.length>7?29:33,'#c12a40');c.restore()
 }
 function person(x,y,d,i){
  c.save();c.translate(x,y)
